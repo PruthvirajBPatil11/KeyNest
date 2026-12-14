@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyNest | Rental property management</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5M6 10v9h12v-9M10 19v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-buildings" viewBox="0 0 24 24"><path d="M5 20V5l8-2v17M13 8l6 2v10M3 20h18M8 8h2M8 12h2M8 16h2M16 13h1M16 16h1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tenants" viewBox="0 0 24 24"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-3A3.5 3.5 0 0 0 6 17.500V19M11 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 19v-1a3 3 0 0 0-2-2.800M15.500 5.200a3 3 0 0 1 0 5.600" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-leases" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rent" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M7 5c4 0 6 1.500 6 4s-2 4-6 4l7 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-repairs" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 0 4.800 4.800L12 18.600a2.100 2.100 0 0 1-3-3l7.300-7.300A4 4 0 0 0 14.500 6.500zM6.500 17.500h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-queries" viewBox="0 0 24 24"><path d="m9 8-4 4 4 4M15 8l4 4-4 4M13 6l-2 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><path d="M5 6c0-1.700 3.100-3 7-3s7 1.300 7 3-3.100 3-7 3-7-1.300-7-3zM5 6v12c0 1.700 3.100 3 7 3s7-1.300 7-3V6M5 12c0 1.700 3.100 3 7 3s7-1.300 7-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<aside class="rail">
+  <a class="brand" href="#overview" data-act="go" data-go="overview" aria-label="KeyNest home">
+    <svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="9" fill="#F2B84B"/>
+      <path d="M7 17 18 8l11 9" fill="none" stroke="#17222D" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="18" cy="20.500" r="3.200" fill="#17222D"/>
+      <path d="M18 23.500V28M18 26h3" stroke="#17222D" stroke-width="2.200" stroke-linecap="round" fill="none"/>
+    </svg>
+    <span>KeyNest</span>
+  </a>
+
+  <nav id="nav" aria-label="Sections">
+    <p class="grp">Run the portfolio</p>
+    <button data-act="go" data-go="overview"><svg><use href="#i-overview"/></svg>Overview</button>
+    <button data-act="go" data-go="buildings"><svg><use href="#i-buildings"/></svg>Buildings</button>
+    <button data-act="go" data-go="tenants"><svg><use href="#i-tenants"/></svg>Tenants</button>
+    <button data-act="go" data-go="leases"><svg><use href="#i-leases"/></svg>Leases</button>
+    <button data-act="go" data-go="rent"><svg><use href="#i-rent"/></svg>Rent</button>
+    <button data-act="go" data-go="repairs"><svg><use href="#i-repairs"/></svg>Repairs</button>
+    <p class="grp">Show the database</p>
+    <button data-act="go" data-go="queries"><svg><use href="#i-queries"/></svg>Query lab</button>
+    <button data-act="go" data-go="database"><svg><use href="#i-database"/></svg>Database</button>
+  </nav>
+
+  <div class="rail-foot">
+    <label class="switch">
+      <input type="checkbox" id="watch" checked>
+      <span class="track" aria-hidden="true"></span>
+      <span>Open database activity after every action</span>
+    </label>
+    <p class="conn"><i></i>Connected to <b>keynest</b></p>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
+  <header class="head">
+    <div class="head-l">
+      <h1 id="h-title">Overview</h1>
+      <p id="h-sub"></p>
+    </div>
+    <div class="head-r">
+      <div id="h-actions" class="head-actions"></div>
+      <button class="btn quiet" id="btn-insp" data-act="insp" aria-controls="insp">Database activity</button>
+    </div>
+  </header>
+
+  <section class="page" id="page-overview" hidden></section>
+  <section class="page" id="page-buildings" hidden></section>
+  <section class="page" id="page-tenants" hidden></section>
+  <section class="page" id="page-leases" hidden></section>
+  <section class="page" id="page-rent" hidden></section>
+  <section class="page" id="page-repairs" hidden></section>
+  <section class="page" id="page-queries" hidden></section>
+  <section class="page" id="page-database" hidden></section>
+</main>
+
+<aside id="insp" class="insp" aria-label="Database activity" aria-hidden="true">
+  <div class="insp-head">
+    <div>
+      <p class="insp-kicker" id="insp-routine">Nothing has run yet</p>
+      <h2 id="insp-title">Database activity</h2>
+    </div>
+    <button class="btn quiet icon" data-act="insp-close" aria-label="Close database activity">Close</button>
+  </div>
+  <div class="insp-body" id="insp-body">
+    <p class="empty">Start a lease, record a payment or run a query. The exact SQL, the triggers that fired and every row that changed will appear here.</p>
+  </div>
+</aside>
+
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

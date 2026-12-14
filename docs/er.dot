@@ -1,0 +1,76 @@
+digraph KeyNest {
+  graph [rankdir=LR, splines=polyline, nodesep=0.5, ranksep=1.3, bgcolor="white", fontname="Helvetica", pad=0.4];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#24557F", fontcolor="#24557F", arrowsize=0.7];
+
+  Owners [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#17222D" ALIGN="LEFT"><FONT COLOR="white"><B>Owners</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>owner_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR>
+    <TR><TD ALIGN="LEFT">email UK</TD></TR><TR><TD ALIGN="LEFT">phone</TD></TR></TABLE>>];
+
+  Properties [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#17222D" ALIGN="LEFT"><FONT COLOR="white"><B>Properties</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>property_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">owner_id FK</TD></TR>
+    <TR><TD ALIGN="LEFT">name, property_type</TD></TR><TR><TD ALIGN="LEFT">address, city, floors</TD></TR></TABLE>>];
+
+  Units [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#17222D" ALIGN="LEFT"><FONT COLOR="white"><B>Units</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>unit_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">property_id FK</TD></TR>
+    <TR><TD ALIGN="LEFT">unit_no (UK with property)</TD></TR><TR><TD ALIGN="LEFT">floor_no, bedrooms, bathrooms</TD></TR>
+    <TR><TD ALIGN="LEFT">area_sqft, monthly_rent</TD></TR><TR><TD ALIGN="LEFT">security_deposit, status</TD></TR></TABLE>>];
+
+  Tenants [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#17222D" ALIGN="LEFT"><FONT COLOR="white"><B>Tenants</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>tenant_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">name, phone</TD></TR>
+    <TR><TD ALIGN="LEFT">email UK</TD></TR><TR><TD ALIGN="LEFT">occupation</TD></TR></TABLE>>];
+
+  Tenant_Profile [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#2D5B87" ALIGN="LEFT"><FONT COLOR="white"><B>Tenant_Profile</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>tenant_id</B> PK, FK</TD></TR><TR><TD ALIGN="LEFT">id_proof_type, id_proof_no</TD></TR>
+    <TR><TD ALIGN="LEFT">emergency_contact</TD></TR><TR><TD ALIGN="LEFT">permanent_address, standing</TD></TR></TABLE>>];
+
+  Leases [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#B27A12" ALIGN="LEFT"><FONT COLOR="white"><B>Leases  (M:N Tenants-Units)</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>lease_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">unit_id FK, tenant_id FK</TD></TR>
+    <TR><TD ALIGN="LEFT">start_date, end_date</TD></TR><TR><TD ALIGN="LEFT">monthly_rent, security_deposit</TD></TR>
+    <TR><TD ALIGN="LEFT">rent_due_day, status</TD></TR></TABLE>>];
+
+  Rent_Invoices [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#17222D" ALIGN="LEFT"><FONT COLOR="white"><B>Rent_Invoices</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>invoice_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">lease_id FK (UK with month)</TD></TR>
+    <TR><TD ALIGN="LEFT">billing_month, due_date</TD></TR><TR><TD ALIGN="LEFT">amount_due, late_fee, amount_paid</TD></TR>
+    <TR><TD ALIGN="LEFT">status</TD></TR></TABLE>>];
+
+  Payments [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#17222D" ALIGN="LEFT"><FONT COLOR="white"><B>Payments</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>payment_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">invoice_id FK</TD></TR>
+    <TR><TD ALIGN="LEFT">amount, paid_on</TD></TR><TR><TD ALIGN="LEFT">method, reference</TD></TR></TABLE>>];
+
+  Lease_Settlements [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#2D5B87" ALIGN="LEFT"><FONT COLOR="white"><B>Lease_Settlements</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>settlement_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">lease_id FK UK</TD></TR>
+    <TR><TD ALIGN="LEFT">moved_out_on, deposit_held</TD></TR><TR><TD ALIGN="LEFT">rent_dues_deducted, damage_charges</TD></TR>
+    <TR><TD ALIGN="LEFT">refund_amount, balance_payable</TD></TR></TABLE>>];
+
+  Vendors [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#17222D" ALIGN="LEFT"><FONT COLOR="white"><B>Vendors</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>vendor_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">name, trade</TD></TR>
+    <TR><TD ALIGN="LEFT">phone, rating</TD></TR></TABLE>>];
+
+  Maintenance_Requests [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#9AA8B5">
+    <TR><TD BGCOLOR="#17222D" ALIGN="LEFT"><FONT COLOR="white"><B>Maintenance_Requests</B></FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>request_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">unit_id FK, tenant_id FK, vendor_id FK</TD></TR>
+    <TR><TD ALIGN="LEFT">title, description, priority</TD></TR><TR><TD ALIGN="LEFT">status, raised_on, completed_on, cost</TD></TR></TABLE>>];
+
+  Owners -> Properties          [taillabel="1", headlabel="N", label="owns"];
+  Properties -> Units           [taillabel="1", headlabel="N", label="contains"];
+  Tenants -> Tenant_Profile     [taillabel="1", headlabel="1", label="has", penwidth=2.2];
+  Tenants -> Leases             [taillabel="1", headlabel="N", label="signs"];
+  Units -> Leases               [taillabel="1", headlabel="N", label="is let by"];
+  Leases -> Rent_Invoices       [taillabel="1", headlabel="N", label="billed by"];
+  Rent_Invoices -> Payments     [taillabel="1", headlabel="N", label="paid by"];
+  Leases -> Lease_Settlements   [taillabel="1", headlabel="1", label="closed by", penwidth=2.2];
+  Units -> Maintenance_Requests [taillabel="1", headlabel="N", label="needs"];
+  Vendors -> Maintenance_Requests [taillabel="1", headlabel="N", label="fixes"];
+  Tenants -> Maintenance_Requests [taillabel="1", headlabel="N", label="reports", style=dashed];
+}
